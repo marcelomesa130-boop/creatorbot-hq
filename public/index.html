@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CreatorBot HQ — AI YouTube Team</title>
+<style>
+:root{--bg:#09111f;--panel:#111d30;--panel2:#17263d;--line:#263954;--text:#eaf2ff;--muted:#91a5c2;--cyan:#43d9e8;--green:#65e6a5;--gold:#ffc96b;--red:#ff7885}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0%,#182b49 0,#09111f 45%);color:var(--text);font:14px/1.45 Inter,Segoe UI,Arial,sans-serif}
+header{height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid var(--line);background:#0b1628eF;position:sticky;top:0;z-index:5}
+.brand{display:flex;gap:12px;align-items:center;font-size:19px;font-weight:800}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#34d9e8,#7468ff);display:grid;place-items:center;color:#071321;font-size:21px}
+.topright{display:flex;gap:12px;align-items:center;color:var(--muted)}.live{color:var(--green);font-weight:700}.live:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:7px;box-shadow:0 0 10px var(--green)}
+main{max-width:1500px;margin:auto;padding:22px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,.9fr);gap:18px}
+.panel{background:linear-gradient(145deg,#142239,#0f1a2c);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 12px 35px #0003}
+.panelhead{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.panelhead h2{font-size:15px;margin:0}.sub{color:var(--muted);font-size:12px}
+.sceneWrap{position:relative;background:#0b1727}.scene{height:500px;width:100%;display:block}.sceneTag{position:absolute;left:16px;top:14px;background:#09111dcc;border:1px solid #38516e;border-radius:10px;padding:8px 11px;font-size:12px}
+.sceneLegend{position:absolute;right:14px;bottom:14px;background:#09111dcc;border:1px solid #38516e;border-radius:10px;padding:9px 12px;color:var(--muted);font-size:11px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.metric{padding:14px;background:#142239;border:1px solid var(--line);border-radius:14px}.metric b{display:block;font-size:23px;margin-top:3px}.metric span{color:var(--muted);font-size:11px}
+.rightcol{display:flex;flex-direction:column;gap:18px}.botlist{padding:10px 14px}.bot{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid #253650}.bot:last-child{border:0}.avatar{width:39px;height:39px;border-radius:12px;background:#233957;display:grid;place-items:center;font-size:21px}.botinfo{flex:1}.botinfo b{display:block;font-size:13px}.botinfo small{color:var(--muted)}.status{font-size:10px;border-radius:20px;padding:4px 8px;background:#183d36;color:var(--green)}.status.break{background:#493b20;color:var(--gold)}.status.idle{background:#29364a;color:#b4c4d9}
+.controls{padding:15px;display:grid;gap:10px}input,select,textarea{width:100%;background:#0a1525;color:var(--text);border:1px solid #314662;border-radius:10px;padding:11px;font:inherit;outline:none}button{border:0;border-radius:10px;padding:10px 13px;background:linear-gradient(135deg,#36d4e3,#687bff);color:#061321;font-weight:800;cursor:pointer}button:hover{filter:brightness(1.12)}button.secondary{background:#263a56;color:var(--text);border:1px solid #3b5271}button.danger{background:#492633;color:#ffb5bc;border:1px solid #75404b}.btnrow{display:flex;gap:8px;flex-wrap:wrap}.btnrow button{flex:1}
+.tasklog{padding:12px 16px;max-height:210px;overflow:auto}.logitem{padding:8px 0;border-bottom:1px solid #253650;color:#c6d5e9;font-size:12px}.logitem time{color:#6f8aa9;margin-right:7px}
+.funarea{padding:14px}.funvisual{height:125px;border-radius:13px;background:linear-gradient(#152f48 0 45%,#1e9cbd 46% 75%,#126080 76%);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:38px}.funvisual:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 22px,#ffffff12 23px 25px);animation:water 5s linear infinite}@keyframes water{to{background-position:100px 0}}.funarea p{color:var(--muted);font-size:12px}
+footer{max-width:1500px;margin:0 auto;padding:0 22px 25px;color:#8297b5;font-size:11px}
+@media(max-width:900px){main{grid-template-columns:1fr}.scene{height:390px}}@media(max-width:520px){header{padding:0 12px}.topright .clock{display:none}main{padding:12px}.metrics{grid-template-columns:repeat(2,1fr)}.scene{height:330px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">✦</div> CreatorBot HQ <span class="sub">/ YouTube AI studio</span></div><div class="topright"><span class="live">HQ ACTIVE</span><span class="clock" id="clock"></span></div></header>
+<main>
+<section>
+ <div class="panel">
+  <div class="panelhead"><div><h2>3D Headquarters</h2><div class="sub">Watch your robot team work, relax and move around</div></div><span class="sub">DRAG TO ROTATE · SCROLL TO ZOOM</span></div>
+  <div class="sceneWrap"><div id="scene" class="scene"></div><div class="sceneTag">🏢 CREATORBOT CAMPUS · LIVE SIMULATION</div><div class="sceneLegend">🟦 Work studio　☕ Café　🏊 Pool & recreation</div></div>
+ </div>
+ <div class="metrics">
+  <div class="metric"><span>TEAM MEMBERS</span><b id="teamCount">5</b></div><div class="metric"><span>WORKING</span><b id="workingCount">3</b></div><div class="metric"><span>ON BREAK</span><b id="breakCount">2</b></div><div class="metric"><span>COMPLETED TASKS</span><b id="doneCount">0</b></div>
+ </div>
+ <div class="panel" style="margin-top:14px"><div class="panelhead"><h2>Task activity</h2><span class="sub">Automatic demo task queue</span></div><div class="tasklog" id="taskLog"><div class="logitem">HQ initialized. Your team is ready for assignments.</div></div></div>
+</section>
+<aside class="rightcol">
+ <div class="panel"><div class="panelhead"><h2>My AI employees</h2><span class="sub">5 departments</span></div><div class="botlist" id="botList"></div></div>
+ <div class="panel"><div class="panelhead"><h2>Assign a YouTube task</h2><span class="sub">Add to work queue</span></div><div class="controls">
+  <select id="assignee"><option value="auto">Auto-assign best employee</option><option value="Script Writer">Script Writer</option><option value="Video Editor">Video Editor</option><option value="Thumbnail Artist">Thumbnail Artist</option><option value="SEO Manager">SEO Manager</option><option value="Channel Analyst">Channel Analyst</option></select>
+  <input id="taskInput" placeholder="Example: Plan 3 video ideas about cooking"/>
+  <div class="btnrow"><button id="assignBtn">＋ Assign task</button><button class="secondary" id="demoBtn">Add sample tasks</button></div>
+  <div class="sub">Tasks are simulated locally. Connect a secure AI backend to generate real scripts, edits or analytics.</div>
+ </div></div>
+ <div class="panel"><div class="panelhead"><h2>Break room & pool</h2><span class="sub">When no task is assigned</span></div><div class="funarea"><div class="funvisual">🏊 🤖 ☀️ 🥤</div><p>Off-duty bots visit the pool, grab coffee, eat snacks and play arcade games. Their activities rotate automatically.</p><div class="btnrow"><button class="secondary" id="breakBtn">Send team on break</button><button class="secondary" id="workBtn">Back to work</button></div></div></div>
+ <div class="panel"><div class="panelhead"><h2>HQ controls</h2><span class="sub">Local browser simulation</span></div><div class="controls"><div class="btnrow"><button class="secondary" id="pauseBtn">Pause simulation</button><button class="danger" id="resetBtn">Reset HQ</button></div><div class="sub" id="runState">Connected to cloud backend; task processing runs on the hosted service.</div></div></div>
+</aside>
+</main>
+<footer>CreatorBot HQ connects to a hosted backend for persistent tasks and AI-generated work. The 3D employee animations are visual simulation; real YouTube publishing still requires a separate authorized YouTube API integration. Never put secret API keys in this HTML file.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.128.0/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const employees=[
+{name:"Script Writer",role:"Ideas & scripts",emoji:"📝",color:0x41c9db,activity:"Writing a new video script",zone:"work"},
+{name:"Video Editor",role:"Video production",emoji:"🎬",color:0x8976ff,activity:"Editing a video",zone:"work"},
+{name:"Thumbnail Artist",role:"Thumbnails & design",emoji:"🎨",color:0xffad62,activity:"Designing a thumbnail",zone:"work"},
+{name:"SEO Manager",role:"Titles & descriptions",emoji:"🔎",color:0x6cdda2,activity:"Optimizing video metadata",zone:"cafe"},
+{name:"Channel Analyst",role:"Channel insights",emoji:"📊",color:0xf17da9,activity:"Checking channel performance",zone:"pool"}
+];
+
+let tasks=[],done=0,paused=false,forceBreak=false,scene,renderer,camera,controls,botObjects=[],clock3d;
+const $=id=>document.getElementById(id);
+let apiToken = sessionStorage.getItem("creatorbot_token") || "";
+function authToken(){
+ if(!apiToken){ apiToken=prompt("Enter your CreatorBot dashboard token (the DASHBOARD_TOKEN you set on Render):")||""; if(apiToken)sessionStorage.setItem("creatorbot_token",apiToken); }
+ return apiToken;
+}
+async function api(path, options={}){
+ const token=authToken();
+ if(!token) throw new Error("Dashboard token is required.");
+ const res=await fetch(path,{...options,headers:{"Content-Type":"application/json","Authorization":"Bearer "+token,...(options.headers||{})}});
+ const data=await res.json().catch(()=>({}));
+ if(!res.ok) throw new Error(data.error||"Backend request failed ("+res.status+")");
+ return data;
+}
+function log(msg){const d=document.createElement("div");d.className="logitem";d.textContent=new Date().toLocaleTimeString()+" "+msg;$("taskLog").prepend(d)}
+function renderBots(){ $("botList").innerHTML=employees.map((e,i)=>`<div class="bot"><div class="avatar">${e.emoji}</div><div class="botinfo"><b>${e.name}</b><small>${e.activity}</small></div><span class="status ${e.zone==='work'?'':'break'}">${e.zone==='work'?'WORKING':e.zone==='cafe'?'COFFEE':'POOL'}</span></div>`).join("");$("teamCount").textContent=employees.length;$("workingCount").textContent=employees.filter(e=>e.zone==='work').length;$("breakCount").textContent=employees.filter(e=>e.zone!=='work').length;$("doneCount").textContent=done}
+async function refreshCloud(){
+ try{
+  const data=await api("/api/tasks?limit=30");
+  const items=data.tasks||[];
+  done=items.filter(t=>t.status==="completed").length;
+  const active=items.find(t=>t.status==="working");
+  if(active){const e=employees.find(x=>x.name===active.employee);if(e){e.zone="work";e.activity="Working: "+active.title}}
+  items.filter(t=>t.status==="completed").slice(0,3).forEach(t=>{if(t.output){/* result remains in task history */}});
+  renderBots();
+  $("runState").textContent="Connected to hosted backend. Worker status: "+(data.worker||"online");
+  $("taskLog").innerHTML="";
+  items.slice(0,12).forEach(t=>{const d=document.createElement("div");d.className="logitem";d.textContent=new Date(t.created_at).toLocaleTimeString()+" · "+t.status.toUpperCase()+" · "+t.employee+": "+t.title;$("taskLog").appendChild(d)});
+ }catch(err){$("runState").textContent="Backend not connected: "+err.message}
+}
+async function addTask(task,who){
+ if(!task.trim())return;
+ try{
+  const data=await api("/api/tasks",{method:"POST",body:JSON.stringify({title:task,employee:who})});
+  log("📌 Task sent to cloud queue: "+data.task.title);
+  $("taskInput").value="";
+  await refreshCloud();
+ }catch(err){alert("Could not send task: "+err.message)}
+}
+function tick(){ if(!paused) refreshCloud(); }
+$("assignBtn").onclick=()=>addTask($("taskInput").value,$("assignee").value);
+$("taskInput").addEventListener('keydown',e=>{if(e.key==='Enter')$("assignBtn").click()});
+$("demoBtn").onclick=()=>{addTask('Write 5 catchy video ideas','Script Writer');addTask('Create a thumbnail concept','Thumbnail Artist');addTask('Suggest SEO-friendly titles','SEO Manager')};
+$("breakBtn").onclick=()=>{forceBreak=true;employees.forEach(e=>{e.zone=Math.random()>.5?'cafe':'pool';e.activity=e.zone==='cafe'?'☕ Coffee and snacks':'🏊 Pool time'});renderBots();log('🌴 Team break time!')};
+$("workBtn").onclick=()=>{forceBreak=false;employees.forEach(e=>{e.zone='work';e.activity='Ready for a new assignment'});renderBots();log('💼 Team returned to the studio.')};
+$("pauseBtn").onclick=()=>{paused=!paused;$("pauseBtn").textContent=paused?'Resume simulation':'Pause simulation';$("runState").textContent=paused?'Simulation paused.':'Connected to cloud backend; task processing runs on the hosted service.'};
+$("resetBtn").onclick=()=>{if(!confirm('Reset employees and task count?'))return;done=0;tasks=[];forceBreak=false;employees.forEach((e,i)=>{e.zone=i<3?'work':i===3?'cafe':'pool';e.activity=['Writing a new video script','Editing a video','Designing a thumbnail','☕ Drinking coffee','🏊 Swimming'][i]});log('HQ reset.');renderBots()};
+function init3D(){
+ const host=$("scene");if(!window.THREE || !THREE.OrbitControls){host.innerHTML='<div style="padding:40px;color:#fff">3D library did not load. Please connect to the internet, then refresh this page. If you are offline, the 3D view cannot start.</div>';return}
+ scene=new THREE.Scene();scene.background=new THREE.Color(0x0b1727);scene.fog=new THREE.Fog(0x0b1727,18,38);
+ camera=new THREE.PerspectiveCamera(45,host.clientWidth/host.clientHeight,.1,100);camera.position.set(13,12,17);
+ renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(host.clientWidth,host.clientHeight);renderer.shadowMap.enabled=true;host.appendChild(renderer.domElement);
+ controls=new THREE.OrbitControls(camera,renderer.domElement);controls.target.set(0,0,0);controls.enableDamping=true;
+ scene.add(new THREE.HemisphereLight(0xaadfff,0x263044,2));let sun=new THREE.DirectionalLight(0xffffff,2.3);sun.position.set(8,15,7);sun.castShadow=true;scene.add(sun);
+ const mat=(c,r=.7)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+ function cube(x,y,z,sx,sy,sz,color){let m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),mat(color));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m}
+ cube(0,-.25,0,20,.5,14,0x263b51);
+ // work studio
+ cube(-5,.12,-2,8,.18,6,0x334d68);cube(-5,1.7,-4.8,8,3,.2,0x18324b);
+ for(let x=-8;x<=-2;x+=2){cube(x,1.15,-2,1.4,.18,.8,0x526a83);cube(x,1.85,-2,.13,1.2,.13,0x718ca5);cube(x,2.5,-2,.9,.65,.08,0x172d43)}
+ // cafe
+ cube(4,.1,-3,5,.2,5,0x65513f);cube(4,1.5,-5.45,5,2.8,.2,0x3e342f);
+ for(let x=2;x<=6;x+=2){cube(x,.7,-3,1.1,.12,.8,0x9b7550);cube(x,.35,-3, .12,.7,.12,0x493b31)}
+ // pool and deck
+ cube(4,.02,4,8,.25,5,0xb78b5e);let water=new THREE.Mesh(new THREE.BoxGeometry(5,.18,3),new THREE.MeshStandardMaterial({color:0x12a8d1,metalness:.2,roughness:.18,transparent:true,opacity:.88}));water.position.set(4,.22,4);scene.add(water);
+ // arcade cabinets
+ for(let x=-7;x<=-5;x+=1.2){cube(x,1,4, .7,1.8,.7,0x463a72);cube(x,1.35,3.62,.45,.5,.04,0x39d5e5)}
+ // labels
+ function label(text,x,z,color='#e9f4ff'){let c=document.createElement('canvas');c.width=512;c.height=128;let ctx=c.getContext('2d');ctx.fillStyle='rgba(5,14,28,.78)';ctx.fillRect(0,0,512,128);ctx.fillStyle=color;ctx.font='bold 46px Arial';ctx.textAlign='center';ctx.fillText(text,256,80);let tex=new THREE.CanvasTexture(c);let m=new THREE.Mesh(new THREE.PlaneGeometry(4,1),new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide}));m.position.set(x,3.5,z);scene.add(m)}
+ label('WORK STUDIO',-5,-5.8);label('CAFE  ☕',4,-6.2);label('POOL & ARCADE',4,6.8);
+ // bots: colorful little robot characters with animated bobbing
+ employees.forEach((e,i)=>{let g=new THREE.Group();let body=new THREE.Mesh(new THREE.BoxGeometry(.65,.75,.45),mat(e.color));body.position.y=.85;g.add(body);let head=new THREE.Mesh(new THREE.SphereGeometry(.38,20,16),mat(0xc8e6f5));head.position.y=1.48;g.add(head);let eyeMat=new THREE.MeshStandardMaterial({color:0x092033,emissive:0x3eeaff,emissiveIntensity:.5});for(let x of [-.14,.14]){let eye=new THREE.Mesh(new THREE.SphereGeometry(.055,10,10),eyeMat);eye.position.set(x,1.52,.34);g.add(eye)}let armGeo=new THREE.BoxGeometry(.16,.62,.16);for(let x of [-.43,.43]){let a=new THREE.Mesh(armGeo,mat(0x9db9cf));a.position.set(x,.9,0);g.add(a)}let legGeo=new THREE.BoxGeometry(.18,.4,.2);for(let x of [-.18,.18]){let l=new THREE.Mesh(legGeo,mat(0x637b99));l.position.set(x,.2,0);g.add(l)}g.userData={baseY:0,phase:i*1.7,employee:e};scene.add(g);botObjects.push(g)});
+ clock3d=new THREE.Clock();
+ function animate(){requestAnimationFrame(animate);let t=clock3d.getElapsedTime();botObjects.forEach((g,i)=>{let e=g.userData.employee;let p=e.zone==='work'?[-7+(i%3)*2,0,-1+Math.floor(i/3)*2]:e.zone==='cafe'?[2.5+(i%2)*2,0,-2.5]:[2.2+(i%3)*1.5,0,3.2+(i%2)*1.2];g.position.x+=(p[0]-g.position.x)*.025;g.position.z+=(p[2]-g.position.z)*.025;g.position.y=.06+Math.sin(t*2+g.userData.phase)*.08;g.rotation.y=Math.sin(t*.7+i)*.16});water.position.y=.22+Math.sin(t*1.5)*.035;controls.update();renderer.render(scene,camera)}
+ animate();window.addEventListener('resize',()=>{camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix();renderer.setSize(host.clientWidth,host.clientHeight)});
+}
+renderBots();init3D();refreshCloud();setInterval(tick,10000);setInterval(()=>$("clock").textContent=new Date().toLocaleTimeString(),1000);$("clock").textContent=new Date().toLocaleTimeString();
+</script>
+</body></html>
